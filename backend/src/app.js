@@ -1,4 +1,5 @@
 const express = require('express');
+const mongoose = require('mongoose');
 const cors = require('cors');
 const helmet = require('helmet');
 const compression = require('compression');
@@ -6,6 +7,31 @@ const rateLimit = require('express-rate-limit');
 const { corsOrigins, trustProxy } = require('./config/env');
 const { protect } = require('./middleware/auth');
 const { notFound, errorHandler } = require('./middleware/errorHandler');
+const connectDB = require('./config/db');
+const { seedDefaultRoles } = require('./config/roles');
+
+// Serverless platforms (e.g. Vercel) import this app without running server.js,
+// so the database connection is opened lazily on the first request and reused
+// by later requests handled by the same warm instance.
+let dbReady = null;
+const ensureDb = async (req, res, next) => {
+  if (mongoose.connection.readyState === 1) return next();
+  if (!dbReady) {
+    dbReady = connectDB().then(async (connected) => {
+      if (!connected) throw new Error('Database unavailable');
+      await seedDefaultRoles().catch((err) => console.error('Failed to seed default roles:', err.message));
+    });
+    dbReady.catch(() => {
+      dbReady = null; // allow the next request to retry
+    });
+  }
+  try {
+    await dbReady;
+    next();
+  } catch {
+    res.status(503).json({ message: 'Database unavailable, please try again shortly' });
+  }
+};
 
 const app = express();
 
@@ -40,6 +66,7 @@ app.get('/api/health', (req, res) => {
 });
 
 app.use('/api', apiLimiter);
+app.use('/api', ensureDb);
 app.use('/api/auth/login', authLimiter);
 app.use('/api/auth/register', authLimiter);
 
