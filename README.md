@@ -49,3 +49,30 @@ project/
 ## 🚀 Running the Application
 The frontend preview server runs on port 3000:
 - Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+## ✅ Phase 0 — Authentication CI/CD
+
+Workflow: [`.github/workflows/phase0-auth-ci-cd.yml`](.github/workflows/phase0-auth-ci-cd.yml) — runs on every push and pull request to `main`.
+
+| Stage | Job | What it does |
+|-------|-----|--------------|
+| CI | **Backend – lint & auth tests** | ESLint + 29 authentication/RBAC tests (`backend/tests/auth.test.js`) against an in-memory MongoDB — no real database or secrets needed |
+| CI | **Frontend – lint & build** | ESLint + Vite production build (uploaded as the `frontend-dist` artifact) |
+| CD | **Docker – build & publish** | Builds the backend and frontend images. On `main` they are pushed to GHCR as `ghcr.io/<owner>/erp_app-backend` / `-frontend` (tags `latest` + short SHA). Pull requests only verify the images build. |
+
+Covered by the auth tests: registration (hashing, duplicate emails, no self-assigned admin), login (valid/invalid/deactivated), JWT validation (missing, malformed, forged, expired), protected routes, role permissions, and revoking a deleted user's token.
+
+### Run the checks locally
+```bash
+cd backend  && npm ci && npm run lint && npm test
+cd frontend && npm ci && npm run lint && npm run build
+```
+
+### Run the published images
+```bash
+docker run -d --name backend -p 5000:5000 \
+  -e MONGO_URI="<your connection string>" -e JWT_SECRET="<long random secret>" \
+  -e CORS_ORIGIN="http://localhost:8080" ghcr.io/<owner>/erp_app-backend:latest
+docker run -d -p 8080:80 --link backend -e BACKEND_URL=http://backend:5000 \
+  ghcr.io/<owner>/erp_app-frontend:latest
+```

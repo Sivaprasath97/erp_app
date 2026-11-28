@@ -17,12 +17,21 @@ app.use(express.json({ limit: '100kb' }));
 
 // Basic abuse protection. The default store is in-memory (per instance);
 // use a shared store (e.g. rate-limit-redis) when running multiple instances.
-const apiLimiter = rateLimit({ windowMs: 60 * 1000, limit: 300, standardHeaders: 'draft-7', legacyHeaders: false });
+// Rate limiting is disabled under NODE_ENV=test so the automated suite isn't throttled.
+const skipInTest = () => process.env.NODE_ENV === 'test';
+const apiLimiter = rateLimit({
+  windowMs: 60 * 1000,
+  limit: 300,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  skip: skipInTest
+});
 const authLimiter = rateLimit({
   windowMs: 15 * 60 * 1000,
   limit: 30,
   standardHeaders: 'draft-7',
   legacyHeaders: false,
+  skip: skipInTest,
   message: { message: 'Too many authentication attempts, please try again later' }
 });
 
