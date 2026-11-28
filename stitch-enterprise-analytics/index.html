@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Enterprise Analytics & Reporting Hub - Screen Previewer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'IBM Plex Sans', sans-serif;
+      background: #f4f4f4;
+      color: #161616;
+      display: flex;
+      height: 100vh;
+      overflow: hidden;
+    }
+    #sidebar {
+      width: 320px;
+      background: #ffffff;
+      border-right: 1px solid #e0e0e0;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+    }
+    .header {
+      padding: 16px 20px;
+      border-bottom: 1px solid #e0e0e0;
+      background: #0f62fe;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .header img.app-logo {
+      width: 38px;
+      height: 38px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 3px;
+      border-radius: 4px;
+    }
+    .header .title-wrap h1 {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 2px;
+    }
+    .header .title-wrap p {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+    .nav-list {
+      list-style: none;
+      overflow-y: auto;
+      flex: 1;
+      padding: 12px 0;
+    }
+    .nav-item {
+      padding: 12px 20px;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-left: 4px solid transparent;
+      transition: all 0.15s ease;
+    }
+    .nav-item:hover {
+      background: #f4f4f4;
+    }
+    .nav-item.active {
+      background: #edf5ff;
+      color: #0f62fe;
+      font-weight: 600;
+      border-left-color: #0f62fe;
+    }
+    .badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      background: #e0e0e0;
+      border-radius: 2px;
+      font-weight: 500;
+    }
+    .nav-item.active .badge {
+      background: #0f62fe;
+      color: #ffffff;
+    }
+    #viewport-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      background: #e0e0e0;
+    }
+    .topbar {
+      height: 48px;
+      background: #ffffff;
+      border-bottom: 1px solid #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+    }
+    .screen-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .actions a {
+      color: #0f62fe;
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      padding: 6px 12px;
+      border: 1px solid #0f62fe;
+      border-radius: 2px;
+      transition: all 0.15s;
+    }
+    .actions a:hover {
+      background: #0f62fe;
+      color: #ffffff;
+    }
+    iframe {
+      flex: 1;
+      border: none;
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+    }
+  </style>
+</head>
+<body>
+  <div id="sidebar">
+    <div class="header">
+      <img src="assets/logo.png" alt="Application Logo" class="app-logo">
+      <div class="title-wrap">
+        <h1>Enterprise Analytics</h1>
+        <p>Stitch: 2965689806838540537</p>
+      </div>
+    </div>
+    <ul class="nav-list" id="navList">
+      <li class="nav-item active" onclick="loadScreen('screens/executive-dashboard.html', 'Executive Dashboard', this)">
+        <span>Executive Dashboard</span>
+        <span class="badge">BI</span>
+      </li>
+      <li class="nav-item" onclick="loadScreen('screens/reports-management.html', 'Reports Management', this)">
+        <span>Reports Management</span>
+        <span class="badge">Reports</span>
+      </li>
+      <li class="nav-item" onclick="loadScreen('screens/analytics.html', 'Analytics & Metrics', this)">
+        <span>Analytics Deep Dive</span>
+        <span class="badge">Metrics</span>
+      </li>
+      <li class="nav-item" onclick="loadScreen('screens/activity-log.html', 'Activity Log & Audit Trail', this)">
+        <span>Activity Log & Audit</span>
+        <span class="badge">Audit</span>
+      </li>
+      <li class="nav-item" onclick="loadScreen('screens/settings-administration.html', 'Settings & Administration', this)">
+        <span>Settings & Administration</span>
+        <span class="badge">Admin</span>
+      </li>
+      <li class="nav-item" onclick="loadScreen('screens/login.html', 'Login - Acme Reporting BI', this)">
+        <span>Login Page</span>
+        <span class="badge">Auth</span>
+      </li>
+    </ul>
+  </div>
+
+  <div id="viewport-container">
+    <div class="topbar">
+      <span class="screen-title" id="screenTitle">Executive Dashboard</span>
+      <div class="actions">
+        <a id="openTabBtn" href="screens/executive-dashboard.html" target="_blank">Open in New Tab &nearr;</a>
+      </div>
+    </div>
+    <iframe id="screenFrame" src="screens/executive-dashboard.html"></iframe>
+  </div>
+
+  <script>
+    function loadScreen(path, title, el) {
+      document.getElementById('screenFrame').src = path;
+      document.getElementById('screenTitle').innerText = title;
+      document.getElementById('openTabBtn').href = path;
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      el.classList.add('active');
+    }
+  </script>
+</body>
+</html>

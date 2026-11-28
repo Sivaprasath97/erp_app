@@ -1,0 +1,558 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"inverse-primary":"#78a9ff","primary-container":"#d0e2ff","tertiary-container":"#a7f0ba","on-tertiary-container":"#044317","on-primary-fixed-variant":"#0043ce","tertiary":"#198038","on-surface":"#161616","background":"#ffffff","secondary-container":"#e0e0e0","surface":"#ffffff","secondary-fixed":"#e0e0e0","on-tertiary":"#ffffff","surface-container-highest":"#c6c6c6","on-tertiary-fixed-variant":"#044317","on-error":"#ffffff","on-error-container":"#750e13","surface-tint":"#0f62fe","inverse-on-surface":"#f4f4f4","surface-variant":"#f4f4f4","outline-variant":"#e0e0e0","tertiary-fixed":"#a7f0ba","error-container":"#fff1f1","on-secondary-container":"#525252","surface-container-low":"#f4f4f4","on-primary-container":"#161616","secondary":"#6f6f6f","on-tertiary-fixed":"#022d0d","tertiary-fixed-dim":"#42be65","inverse-surface":"#393939","on-secondary-fixed":"#161616","primary-fixed":"#d0e2ff","error":"#da1e28","on-primary":"#ffffff","secondary-fixed-dim":"#c6c6c6","outline":"#8d8d8d","on-secondary-fixed-variant":"#525252","surface-container":"#f4f4f4","surface-dim":"#e0e0e0","primary":"#0f62fe","on-surface-variant":"#525252","primary-fixed-dim":"#78a9ff","on-background":"#161616","on-secondary":"#ffffff","on-primary-fixed":"#001d6c","surface-container-lowest":"#ffffff","surface-bright":"#ffffff","surface-container-high":"#e0e0e0"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{},"fontFamily":{"headline":["IBM Plex Sans"],"display":["IBM Plex Sans"],"body":["IBM Plex Sans"],"label":["IBM Plex Sans"]},"fontSize":{}}}}</script></head><body class="bg-surface font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="h-16 px-4 flex items-center justify-between bg-surface-container"><div class="flex items-center gap-3 overflow-hidden"><img alt="Acme Reporting BI Logo" class="h-8 w-auto object-contain" src="../assets/logo.png"/><div class="flex flex-col min-w-0"><span class="text-sm font-semibold tracking-tight text-on-surface truncate">Acme BI &amp; Reporting</span></div></div><span class="text-[11px] font-mono px-1.5 py-0.5 bg-secondary-container text-on-secondary-container rounded font-medium">v2.4</span></div><div class="px-3 pt-4 pb-2"><p class="text-[11px] font-medium tracking-wider text-secondary uppercase px-3 mb-2 font-label">Main Navigation</p><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-semibold"><a class="flex items-center gap-3 px-3 py-2.5 rounded text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="reports" href="#"><span class="material-symbols-outlined text-[20px]">description</span><span>Reports</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="analytics" href="#"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span>Analytics</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="activity-history" href="#"><span class="material-symbols-outlined text-[20px]">history</span><span>Activity / History</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>Settings</span></a></nav></div></div><div class="p-3 bg-surface-container"><div class="flex items-center justify-between p-2.5 rounded bg-surface"><div class="flex items-center gap-2.5 min-w-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGH2DkJtsxf6HcNpgnzZgnA5blQMHqQKc4baeGH6P3ab_2W3JKRyxpaA0JkpHENVH8v77Ta0EdEeVv5ZOxqkjcUbmPuFQZoTuaRH3zSyWwL8_iSkRl_vRw8jeKpAhZDhnubefrtXcWTq3hmixMT9BsMvN67XZ81x6Vqnn64q1wCgkJcFiLIY5b9-lGD5_HN9vmG05tlFJWbVp-W-pdfmS5B36ChlxP9Csl3YhcbhA"/><div class="flex flex-col min-w-0"><span class="text-xs font-semibold text-on-surface truncate">Sarah Jenkins</span><span class="text-[11px] text-secondary truncate">Administrator</span></div></div><a class="p-1.5 rounded text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors flex items-center justify-center" data-path="login" href="#" title="Sign out"><span class="material-symbols-outlined text-[18px]">logout</span></a></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-6 flex items-center justify-between"><div class="flex items-center gap-6"><div class="flex items-center gap-2 text-xs font-medium text-secondary"><span class="text-on-surface-variant">Acme BI</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="text-on-surface font-semibold">Overview</span></div><div class="relative flex items-center w-72"><span class="material-symbols-outlined absolute left-3 text-[18px] text-secondary pointer-events-none">search</span><input class="w-full pl-9 pr-12 py-1.5 text-xs bg-surface-container-low text-on-surface placeholder:text-secondary rounded focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search reports, metrics..." type="text"/><div class="absolute right-2 flex items-center gap-0.5 px-1.5 py-0.5 bg-surface rounded text-[10px] text-secondary font-mono shadow-sm"><span>⌘K</span></div></div></div><div class="flex items-center gap-5"><div class="hidden lg:flex items-center gap-1.5 text-xs text-secondary"><span class="material-symbols-outlined text-[16px]">calendar_today</span><span>Wednesday, Oct 24, 2024</span></div><button aria-label="Notifications" class="relative p-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><div class="flex items-center gap-2 pl-2 cursor-pointer"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGH2DkJtsxf6HcNpgnzZgnA5blQMHqQKc4baeGH6P3ab_2W3JKRyxpaA0JkpHENVH8v77Ta0EdEeVv5ZOxqkjcUbmPuFQZoTuaRH3zSyWwL8_iSkRl_vRw8jeKpAhZDhnubefrtXcWTq3hmixMT9BsMvN67XZ81x6Vqnn64q1wCgkJcFiLIY5b9-lGD5_HN9vmG05tlFJWbVp-W-pdfmS5B36ChlxP9Csl3YhcbhA"/><span class="material-symbols-outlined text-[18px] text-secondary">arrow_drop_down</span></div></div></header><main class="w-full pt-16 px-8 py-6 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Top Command & Action Bar -->
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 bg-surface">
+<div class="flex flex-col gap-1 max-w-2xl">
+<div class="flex items-center gap-3">
+<h1 class="text-2xl font-semibold text-on-surface tracking-tight">Settings &amp; Administration</h1>
+<div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-tertiary-container text-on-tertiary-container text-xs font-medium">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span>
+<span>All changes synced</span>
+</div>
+</div>
+<p class="text-xs text-on-surface-variant font-normal leading-relaxed">
+        Manage account profile, workspace preferences, API integrations, security controls, and audit alerts.
+      </p>
+</div>
+<div class="flex items-center gap-3 self-start md:self-auto">
+<button class="px-4 py-2.5 text-xs font-semibold text-on-surface bg-surface-container hover:bg-surface-container-high transition-colors shadow-sm focus:outline-none focus:ring-1 focus:ring-primary" type="button">
+        Discard Changes
+      </button>
+<button class="px-5 py-2.5 text-xs font-semibold text-on-primary bg-primary hover:bg-on-primary-fixed-variant transition-colors shadow-sm flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2" type="button">
+<span class="material-symbols-outlined text-[16px]">save</span>
+<span>Save All Changes</span>
+</button>
+</div>
+</div>
+<!-- Horizontal Carbon Sub-Nav Tabs -->
+<div class="w-full bg-surface-container-low flex items-center overflow-x-auto shadow-sm mb-6">
+<button class="px-6 py-3.5 text-xs font-semibold text-primary bg-surface shadow-[0_-2px_0_0_#0f62fe_inset] flex items-center gap-2 whitespace-nowrap focus:outline-none">
+<span class="material-symbols-outlined text-[18px]">person</span>
+<span>General &amp; Profile</span>
+</button>
+<button class="px-6 py-3.5 text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center gap-2 whitespace-nowrap focus:outline-none">
+<span class="material-symbols-outlined text-[18px]">group_work</span>
+<span>Workspace &amp; Team</span>
+</button>
+<button class="px-6 py-3.5 text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center gap-2 whitespace-nowrap focus:outline-none">
+<span class="material-symbols-outlined text-[18px]">key</span>
+<span>API Keys &amp; Webhooks</span>
+<span class="ml-1 px-1.5 py-0.2 bg-primary-container text-on-primary-fixed text-[10px] font-mono font-semibold rounded">3 Active</span>
+</button>
+<button class="px-6 py-3.5 text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center gap-2 whitespace-nowrap focus:outline-none">
+<span class="material-symbols-outlined text-[18px]">notifications_active</span>
+<span>Notifications &amp; Alerts</span>
+</button>
+<button class="px-6 py-3.5 text-xs font-medium text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center gap-2 whitespace-nowrap focus:outline-none">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+<span>Security &amp; Compliance</span>
+</button>
+</div>
+<!-- Main Content Grid -->
+<div class="flex flex-col gap-8 pb-16">
+<!-- Section 1: Profile & Account Settings -->
+<section class="bg-surface-container-low p-6 shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-6 bg-surface-container px-4 py-3">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px]">badge</span>
+<div>
+<h2 class="text-sm font-semibold text-on-surface uppercase tracking-wider font-label">Account Profile &amp; Identity</h2>
+<p class="text-[11px] text-secondary">Verified workspace administrator profile within Acme BI tenant.</p>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<span class="text-[11px] font-mono text-secondary">ID: US-EAST-8021</span>
+<span class="px-2 py-0.5 text-[10px] font-semibold bg-primary-container text-on-primary-fixed uppercase tracking-wider rounded">SAML SSO Linked</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+<!-- Avatar Block -->
+<div class="lg:col-span-3 flex flex-col items-center sm:items-start gap-4 p-4 bg-surface shadow-sm">
+<span class="text-xs font-semibold text-on-surface uppercase tracking-wider font-label">Profile Picture</span>
+<div class="relative group">
+<img alt="Sarah Jenkins profile" class="w-28 h-28 object-cover rounded-none shadow-md" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGH2DkJtsxf6HcNpgnzZgnA5blQMHqQKc4baeGH6P3ab_2W3JKRyxpaA0JkpHENVH8v77Ta0EdEeVv5ZOxqkjcUbmPuFQZoTuaRH3zSyWwL8_iSkRl_vRw8jeKpAhZDhnubefrtXcWTq3hmixMT9BsMvN67XZ81x6Vqnn64q1wCgkJcFiLIY5b9-lGD5_HN9vmG05tlFJWbVp-W-pdfmS5B36ChlxP9Csl3YhcbhA"/>
+<div class="absolute inset-0 bg-inverse-surface/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity cursor-pointer">
+<span class="material-symbols-outlined text-surface text-[24px]">photo_camera</span>
+</div>
+</div>
+<div class="flex flex-col w-full gap-2 pt-2">
+<button class="w-full py-2 text-xs font-semibold text-primary bg-primary-container hover:bg-primary hover:text-on-primary transition-colors text-center focus:outline-none" type="button">
+              Upload New Photo
+            </button>
+<button class="w-full py-2 text-xs font-medium text-error hover:bg-error-container hover:text-on-error-container transition-colors text-center focus:outline-none" type="button">
+              Remove
+            </button>
+</div>
+<p class="text-[10px] text-secondary leading-normal">
+            Max 4MB. High resolution JPG, PNG or WebP. Enterprise directory sync active.
+          </p>
+</div>
+<!-- Details Form -->
+<div class="lg:col-span-9 grid grid-cols-1 md:grid-cols-2 gap-5">
+<!-- Field 1 -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-on-surface font-label flex items-center justify-between">
+<span>Full Name</span>
+<span class="text-[10px] text-secondary font-normal">Primary Identity</span>
+</label>
+<input class="w-full h-10 px-3 text-xs bg-surface text-on-surface shadow-sm focus:outline-none focus:ring-1 focus:ring-primary focus:bg-surface-container-lowest" type="text" value="Sarah Jenkins"/>
+</div>
+<!-- Field 2 -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-on-surface font-label flex items-center justify-between">
+<span>Work Email Address</span>
+<span class="inline-flex items-center gap-1 text-[11px] font-semibold text-tertiary">
+<span class="material-symbols-outlined text-[14px]">check_circle</span> Verified
+              </span>
+</label>
+<div class="relative flex items-center">
+<input class="w-full h-10 pl-3 pr-24 text-xs bg-surface-container text-on-surface-variant font-mono shadow-sm cursor-not-allowed focus:outline-none" readonly="" type="email" value="admin@acmereporting.io"/>
+<span class="absolute right-2 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider bg-secondary-container text-on-secondary-container">Domain Lock</span>
+</div>
+</div>
+<!-- Field 3 -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-on-surface font-label flex items-center justify-between">
+<span>Role / Official Title</span>
+<span class="px-2 py-0.5 bg-primary text-on-primary text-[10px] font-semibold tracking-wider uppercase">Administrator</span>
+</label>
+<input class="w-full h-10 px-3 text-xs bg-surface text-on-surface shadow-sm focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="Principal Data Architect &amp; BI Administrator"/>
+</div>
+<!-- Field 4 -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-on-surface font-label">Department / Unit</label>
+<input class="w-full h-10 px-3 text-xs bg-surface text-on-surface shadow-sm focus:outline-none focus:ring-1 focus:ring-primary" type="text" value="Enterprise Analytics &amp; Reporting"/>
+</div>
+<!-- Field 5 -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-on-surface font-label flex items-center gap-1">
+<span>Timezone</span>
+<span class="material-symbols-outlined text-[14px] text-secondary">public</span>
+</label>
+<div class="relative">
+<select class="w-full h-10 px-3 pr-8 text-xs bg-surface text-on-surface shadow-sm appearance-none focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+<option selected="">UTC-00:00 (Coordinated Universal Time / London)</option>
+<option>UTC-05:00 (Eastern Time - US &amp; Canada)</option>
+<option>UTC-08:00 (Pacific Time - US &amp; Canada)</option>
+<option>UTC+01:00 (Central European Time)</option>
+<option>UTC+08:00 (Singapore / Hong Kong Standard)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-[18px] text-secondary pointer-events-none">arrow_drop_down</span>
+</div>
+</div>
+<!-- Field 6 -->
+<div class="flex flex-col gap-1.5">
+<label class="text-xs font-semibold text-on-surface font-label flex items-center gap-1">
+<span>Default Date Format</span>
+<span class="text-[10px] text-secondary font-mono">ISO 8601</span>
+</label>
+<div class="relative">
+<select class="w-full h-10 px-3 pr-8 text-xs bg-surface text-on-surface font-mono shadow-sm appearance-none focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+<option selected="">YYYY-MM-DD (2024-10-24)</option>
+<option>DD/MM/YYYY (24/10/2024)</option>
+<option>MM/DD/YYYY (10/24/2024)</option>
+<option>YYYY.MM.DD HH:mm:ss (Timestamp)</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-[18px] text-secondary pointer-events-none">arrow_drop_down</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: Workspace & Reporting Preferences -->
+<section class="bg-surface-container-low p-6 shadow-sm">
+<div class="flex items-center justify-between pb-4 mb-6 bg-surface-container px-4 py-3">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px]">tune</span>
+<div>
+<h2 class="text-sm font-semibold text-on-surface uppercase tracking-wider font-label">Workspace &amp; Reporting Engine</h2>
+<p class="text-[11px] text-secondary">Configure automated ingest cadence, default export pipelines, and report permissions.</p>
+</div>
+</div>
+<span class="text-xs font-mono font-medium text-secondary">Cluster: PROD-NORTH-01</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Export Format Segmented Control -->
+<div class="flex flex-col gap-2 p-4 bg-surface shadow-sm">
+<label class="text-xs font-semibold text-on-surface font-label">Default Export Format</label>
+<p class="text-[11px] text-secondary mb-1">Standard preset for ad-hoc user query downloads.</p>
+<div class="grid grid-cols-2 gap-1.5 bg-surface-container p-1.5">
+<button class="py-2 px-3 text-xs font-semibold bg-primary text-on-primary text-center shadow-sm" type="button">
+              CSV
+            </button>
+<button class="py-2 px-3 text-xs font-medium text-on-surface hover:bg-surface-container-high text-center transition-colors" type="button">
+              PDF
+            </button>
+<button class="py-2 px-3 text-xs font-medium text-on-surface hover:bg-surface-container-high text-center transition-colors" type="button">
+              Excel (XLSX)
+            </button>
+<button class="py-2 px-3 text-xs font-medium text-on-surface hover:bg-surface-container-high text-center transition-colors" type="button">
+              JSON
+            </button>
+</div>
+</div>
+<!-- Auto-refresh Cadence -->
+<div class="flex flex-col gap-2 p-4 bg-surface shadow-sm">
+<label class="text-xs font-semibold text-on-surface font-label">Auto-Refresh Cadence</label>
+<p class="text-[11px] text-secondary mb-1">Live dashboard sync interval for background queries.</p>
+<div class="relative mt-auto">
+<select class="w-full h-10 px-3 pr-8 text-xs bg-surface-container text-on-surface font-medium shadow-sm appearance-none focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+<option>1 minute (High overhead)</option>
+<option selected="">5 minutes (Optimal / Recommended)</option>
+<option>15 minutes (Standard batch)</option>
+<option>Manual query refresh only</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2.5 text-[18px] text-secondary pointer-events-none">arrow_drop_down</span>
+</div>
+<span class="text-[10px] text-secondary flex items-center gap-1 mt-2">
+<span class="material-symbols-outlined text-[13px] text-tertiary">check</span> Rate-limits checked per session
+          </span>
+</div>
+<!-- Report Visibility Toggle -->
+<div class="flex flex-col gap-2 p-4 bg-surface shadow-sm">
+<label class="text-xs font-semibold text-on-surface font-label">Default Report Visibility</label>
+<p class="text-[11px] text-secondary mb-2">Baseline governance ACL applied to newly generated views.</p>
+<div class="flex flex-col gap-2 mt-auto">
+<label class="flex items-center gap-2.5 p-2 bg-primary-container/40 cursor-pointer">
+<input checked="" class="text-primary focus:ring-primary h-3.5 w-3.5" name="report_visibility" type="radio"/>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-on-primary-container">Workspace Public</span>
+<span class="text-[10px] text-on-surface-variant">Visible to all validated team peers</span>
+</div>
+</label>
+<label class="flex items-center gap-2.5 p-2 bg-surface-container hover:bg-surface-container-high transition-colors cursor-pointer">
+<input class="text-primary focus:ring-primary h-3.5 w-3.5" name="report_visibility" type="radio"/>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-on-surface">Private to Creator</span>
+<span class="text-[10px] text-secondary">Manual sharing permissions required</span>
+</div>
+</label>
+</div>
+</div>
+<!-- Cache Retention -->
+<div class="flex flex-col gap-2 p-4 bg-surface shadow-sm">
+<div class="flex items-center justify-between">
+<label class="text-xs font-semibold text-on-surface font-label">Ingestion Cache Retention</label>
+<span class="material-symbols-outlined text-[16px] text-secondary cursor-help" title="Configures Redis and Memcached hot data eviction window">info</span>
+</div>
+<p class="text-[11px] text-secondary mb-2">Retain aggregated pre-computed OLAP blocks.</p>
+<div class="flex items-center justify-between font-mono text-xs font-semibold text-on-surface mt-auto">
+<span>Current: 30 Days</span>
+<span class="text-[10px] text-primary bg-primary-container px-2 py-0.5 rounded">Tier 1 SSD</span>
+</div>
+<input class="w-full accent-primary h-1.5 bg-surface-container cursor-pointer mt-2" max="90" min="7" type="range" value="30"/>
+<div class="flex justify-between text-[10px] font-mono text-secondary">
+<span>7d (Dev)</span>
+<span>30d (Std)</span>
+<span>90d (Archival)</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: API Keys & Developer Access -->
+<section class="bg-surface-container-low p-6 shadow-sm">
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 mb-4 bg-surface-container px-4 py-3">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px]">vpn_key</span>
+<div>
+<h2 class="text-sm font-semibold text-on-surface uppercase tracking-wider font-label">Active API Access Tokens</h2>
+<p class="text-[11px] text-secondary">Manage programmatic access to reporting endpoints, Kafka webhooks, and ETL pipelines.</p>
+</div>
+</div>
+<button class="px-4 py-2 text-xs font-semibold text-on-primary bg-primary hover:bg-on-primary-fixed-variant transition-colors shadow-sm flex items-center gap-2 self-start sm:self-auto focus:outline-none" type="button">
+<span class="material-symbols-outlined text-[16px]">add</span>
+<span>Generate New API Token</span>
+</button>
+</div>
+<!-- Data Table -->
+<div class="w-full overflow-x-auto shadow-sm">
+<table class="w-full text-left border-collapse text-xs">
+<thead>
+<tr class="bg-surface-container-high text-on-surface uppercase font-label tracking-wider text-[11px]">
+<th class="py-3 px-4 font-semibold">Key Identifier &amp; Client</th>
+<th class="py-3 px-4 font-semibold">Token Prefix</th>
+<th class="py-3 px-4 font-semibold">Created Date</th>
+<th class="py-3 px-4 font-semibold">Last Used</th>
+<th class="py-3 px-4 font-semibold">Scopes &amp; Grants</th>
+<th class="py-3 px-4 font-semibold">Status</th>
+<th class="py-3 px-4 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-transparent">
+<!-- Row 1 -->
+<tr class="bg-surface hover:bg-surface-container-low transition-colors">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px]">terminal</span>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Production Kafka Exporter</span>
+<span class="text-[10px] text-secondary font-mono">SVC-ID: KAFKA-PROD-90</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 font-mono text-[11px] text-on-surface-variant">
+<span class="bg-surface-container px-2 py-1 select-all">ak_live_89a...cf41</span>
+</td>
+<td class="py-3.5 px-4 font-mono text-secondary">Oct 12, 2024</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-medium text-on-surface">2m ago</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-wrap gap-1">
+<span class="px-1.5 py-0.5 bg-surface-container text-on-surface text-[10px] font-mono">reports:read</span>
+<span class="px-1.5 py-0.5 bg-surface-container text-on-surface text-[10px] font-mono">export:create</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-tertiary-container text-on-tertiary-container text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> Active
+                </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="px-2.5 py-1 text-[11px] font-semibold text-primary bg-primary-container/40 hover:bg-primary hover:text-on-primary transition-colors" type="button">Rotate</button>
+<button class="px-2.5 py-1 text-[11px] font-semibold text-error bg-error-container hover:bg-error hover:text-on-error transition-colors" type="button">Revoke</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[18px]">query_stats</span>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Metabase BI Sync</span>
+<span class="text-[10px] text-secondary font-mono">SVC-ID: META-ANALYTICS</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 font-mono text-[11px] text-on-surface-variant">
+<span class="bg-surface px-2 py-1 select-all">ak_live_32f...91bc</span>
+</td>
+<td class="py-3.5 px-4 font-mono text-secondary">Sep 28, 2024</td>
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="text-on-surface-variant">1h ago</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="px-1.5 py-0.5 bg-surface text-on-surface text-[10px] font-mono">analytics:read</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-tertiary-container text-on-tertiary-container text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[13px]">check_circle</span> Active
+                </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="px-2.5 py-1 text-[11px] font-semibold text-primary bg-primary-container/40 hover:bg-primary hover:text-on-primary transition-colors" type="button">Rotate</button>
+<button class="px-2.5 py-1 text-[11px] font-semibold text-error bg-error-container hover:bg-error hover:text-on-error transition-colors" type="button">Revoke</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="bg-surface hover:bg-surface-container-low transition-colors opacity-80">
+<td class="py-3.5 px-4">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[18px]">smart_toy</span>
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface">Staging Pipeline Bot</span>
+<span class="text-[10px] text-secondary font-mono">SVC-ID: BOT-STAGING-04</span>
+</div>
+</div>
+</td>
+<td class="py-3.5 px-4 font-mono text-[11px] text-secondary">
+<span class="bg-surface-container px-2 py-1 select-all">ak_test_41e...082a</span>
+</td>
+<td class="py-3.5 px-4 font-mono text-secondary">Aug 15, 2024</td>
+<td class="py-3.5 px-4 font-mono text-secondary">Oct 20, 2024</td>
+<td class="py-3.5 px-4">
+<span class="px-1.5 py-0.5 bg-surface-container text-secondary text-[10px] font-mono">admin:all</span>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex items-center gap-1 px-2 py-0.5 bg-secondary-container text-on-secondary-container text-[11px] font-semibold">
+<span class="material-symbols-outlined text-[13px]">pause_circle</span> Inactive
+                </span>
+</td>
+<td class="py-3.5 px-4 text-right">
+<div class="flex items-center justify-end gap-2">
+<button class="px-2.5 py-1 text-[11px] font-semibold text-primary bg-primary-container/40 hover:bg-primary hover:text-on-primary transition-colors" type="button">Enable</button>
+<button class="px-2.5 py-1 text-[11px] font-semibold text-error bg-error-container hover:bg-error hover:text-on-error transition-colors" type="button">Revoke</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Bottom Split Panel: Security Controls & Notifications -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-start">
+<!-- Section 4: Security & Compliance Controls -->
+<section class="bg-surface-container-low p-6 shadow-sm flex flex-col gap-5">
+<div class="flex items-center justify-between pb-3 bg-surface-container px-4 py-3">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px]">shield</span>
+<div>
+<h2 class="text-sm font-semibold text-on-surface uppercase tracking-wider font-label">Security &amp; Governance</h2>
+<p class="text-[11px] text-secondary">Mandatory enterprise auth protocols and audit trails.</p>
+</div>
+</div>
+<span class="px-2 py-0.5 text-[10px] font-semibold font-mono bg-tertiary-container text-on-tertiary-container uppercase">SOC2 TYPE II</span>
+</div>
+<!-- 2FA Block -->
+<div class="flex items-start justify-between p-4 bg-surface shadow-sm gap-4">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-tertiary text-[22px] mt-0.5">verified</span>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-on-surface">Two-Factor Authentication (2FA)</span>
+<span class="text-[11px] text-secondary mt-0.5">Enforced via Okta SSO (SAML 2.0). All admin roles required to present FIDO2/WebAuthn hardware keys.</span>
+</div>
+</div>
+<span class="px-2.5 py-1 bg-tertiary-container text-on-tertiary-container text-xs font-semibold tracking-wide whitespace-nowrap">
+            Enforced
+          </span>
+</div>
+<!-- Session Timeout Selector -->
+<div class="flex items-center justify-between p-4 bg-surface shadow-sm gap-4">
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-on-surface">Idle Session Inactivity Timeout</span>
+<span class="text-[11px] text-secondary">Revokes bearer authorization and forces re-authentication.</span>
+</div>
+<div class="relative w-44">
+<select class="w-full h-9 px-3 pr-8 text-xs bg-surface-container text-on-surface font-medium appearance-none shadow-sm focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer">
+<option>15 Minutes</option>
+<option selected="">30 Minutes (Default)</option>
+<option>60 Minutes</option>
+<option>4 Hours</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-2 text-[16px] text-secondary pointer-events-none">arrow_drop_down</span>
+</div>
+</div>
+<!-- Audit Log Retention Policy -->
+<div class="flex items-center justify-between p-4 bg-surface shadow-sm gap-4">
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-on-surface">Audit Log Retention Archive</span>
+<span class="text-[11px] text-secondary">FINRA &amp; SEC 17a-4 compliant immutable WORM storage ledger.</span>
+</div>
+<span class="px-3 py-1 font-mono text-xs font-semibold bg-surface-container text-on-surface whitespace-nowrap">
+            365 Days
+          </span>
+</div>
+<!-- IP Whitelisting Info -->
+<div class="p-4 bg-surface shadow-sm flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[18px]">lan</span>
+<span class="text-xs font-semibold text-on-surface">Enterprise CIDR Whitelist</span>
+</div>
+<span class="px-2 py-0.5 text-[10px] font-semibold bg-tertiary-container text-on-tertiary-container">Strict Enabled</span>
+</div>
+<p class="text-[11px] text-secondary leading-normal">
+            API connections and admin dashboard sessions are accepted solely from registered corporate blocks.
+          </p>
+<div class="flex flex-wrap gap-2 pt-1">
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-surface-container text-on-surface font-mono text-xs">
+<span class="material-symbols-outlined text-[13px] text-tertiary">check</span>
+<span>192.168.1.0/24</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-surface-container text-on-surface font-mono text-xs">
+<span class="material-symbols-outlined text-[13px] text-tertiary">check</span>
+<span>10.0.0.0/16</span>
+</div>
+<div class="flex items-center gap-1.5 px-2.5 py-1 bg-surface-container text-on-surface font-mono text-xs">
+<span class="material-symbols-outlined text-[13px] text-tertiary">check</span>
+<span>172.56.0.0/16</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 5: Notification & Alert Subscriptions -->
+<section class="bg-surface-container-low p-6 shadow-sm flex flex-col gap-5">
+<div class="flex items-center justify-between pb-3 bg-surface-container px-4 py-3">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-primary text-[20px]">notifications_active</span>
+<div>
+<h2 class="text-sm font-semibold text-on-surface uppercase tracking-wider font-label">Alerts &amp; Subscription Channels</h2>
+<p class="text-[11px] text-secondary">Dispatch configurations for reports, alerts, and system telemetry.</p>
+</div>
+</div>
+<span class="text-xs font-mono text-secondary">Webhooks: 2 Enabled</span>
+</div>
+<!-- Alert 1 -->
+<div class="flex items-start justify-between p-4 bg-surface shadow-sm gap-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-on-surface">Failed Report Generation Alerts</span>
+<span class="px-1.5 py-0.2 bg-error-container text-error text-[10px] font-semibold uppercase">P1 Critical</span>
+</div>
+<span class="text-[11px] text-secondary mt-1">Dispatches immediate emergency broadcast to admin email and `#bi-ops-pager` Slack channel upon SQL query timeout or schema mismatch.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface peer-checked:bg-primary after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface after:border-surface after:border after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+</label>
+</div>
+<!-- Alert 2 -->
+<div class="flex items-start justify-between p-4 bg-surface shadow-sm gap-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-on-surface">Weekly Executive Summary Digest</span>
+<span class="px-1.5 py-0.2 bg-primary-container text-on-primary-fixed text-[10px] font-semibold uppercase">Scheduled</span>
+</div>
+<span class="text-[11px] text-secondary mt-1">Automated rollup sent every Monday at 08:00 UTC summarizing tenant compute usage, top query latency, and high-frequency dashboards.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface peer-checked:bg-primary after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface after:border-surface after:border after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+</label>
+</div>
+<!-- Alert 3 -->
+<div class="flex items-start justify-between p-4 bg-surface shadow-sm gap-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-on-surface">System Maintenance &amp; Kafka Ingestion Anomalies</span>
+<span class="px-1.5 py-0.2 bg-secondary-container text-on-secondary-container text-[10px] font-semibold uppercase">Infra</span>
+</div>
+<span class="text-[11px] text-secondary mt-1">Notifies when cluster consumer lag exceeds 50,000 offsets or scheduled zero-downtime database upgrades begin.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface peer-checked:bg-primary after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface after:border-surface after:border after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+</label>
+</div>
+<!-- Alert 4 -->
+<div class="flex items-start justify-between p-4 bg-surface shadow-sm gap-4">
+<div class="flex flex-col">
+<div class="flex items-center gap-2">
+<span class="text-xs font-semibold text-on-surface">New Team Member Workspace Access</span>
+<span class="px-1.5 py-0.2 bg-surface-container text-secondary text-[10px] font-semibold uppercase">Access Log</span>
+</div>
+<span class="text-[11px] text-secondary mt-1">Sends alert when an existing collaborator approves invitations for analysts, data scientists, or external viewer guests.</span>
+</div>
+<label class="relative inline-flex items-center cursor-pointer shrink-0 mt-1">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-surface-container-highest peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-surface peer-checked:bg-primary after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-surface after:border-surface after:border after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+</label>
+</div>
+<div class="p-3 bg-surface-container flex items-center justify-between text-xs text-secondary mt-auto">
+<span class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[16px] text-primary">mark_email_read</span> Destination: <code class="font-mono text-on-surface font-semibold">admin@acmereporting.io</code>
+</span>
+<a class="text-primary hover:underline font-semibold flex items-center gap-0.5" href="#">
+            Configure Webhooks <span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</a>
+</div>
+</section>
+</div>
+</div>
+</div></main></div></body></html>

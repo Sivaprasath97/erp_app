@@ -1,0 +1,776 @@
+﻿<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={"darkMode":"class","theme":{"extend":{"colors":{"inverse-primary":"#78a9ff","primary-container":"#d0e2ff","tertiary-container":"#a7f0ba","on-tertiary-container":"#044317","on-primary-fixed-variant":"#0043ce","tertiary":"#198038","on-surface":"#161616","background":"#ffffff","secondary-container":"#e0e0e0","surface":"#ffffff","secondary-fixed":"#e0e0e0","on-tertiary":"#ffffff","surface-container-highest":"#c6c6c6","on-tertiary-fixed-variant":"#044317","on-error":"#ffffff","on-error-container":"#750e13","surface-tint":"#0f62fe","inverse-on-surface":"#f4f4f4","surface-variant":"#f4f4f4","outline-variant":"#e0e0e0","tertiary-fixed":"#a7f0ba","error-container":"#fff1f1","on-secondary-container":"#525252","surface-container-low":"#f4f4f4","on-primary-container":"#161616","secondary":"#6f6f6f","on-tertiary-fixed":"#022d0d","tertiary-fixed-dim":"#42be65","inverse-surface":"#393939","on-secondary-fixed":"#161616","primary-fixed":"#d0e2ff","error":"#da1e28","on-primary":"#ffffff","secondary-fixed-dim":"#c6c6c6","outline":"#8d8d8d","on-secondary-fixed-variant":"#525252","surface-container":"#f4f4f4","surface-dim":"#e0e0e0","primary":"#0f62fe","on-surface-variant":"#525252","primary-fixed-dim":"#78a9ff","on-background":"#161616","on-secondary":"#ffffff","on-primary-fixed":"#001d6c","surface-container-lowest":"#ffffff","surface-bright":"#ffffff","surface-container-high":"#e0e0e0"},"borderRadius":{"DEFAULT":"0.125rem","lg":"0.25rem","xl":"0.5rem","full":"0.75rem"},"spacing":{},"fontFamily":{"headline":["IBM Plex Sans"],"display":["IBM Plex Sans"],"body":["IBM Plex Sans"],"label":["IBM Plex Sans"]},"fontSize":{}}}}</script></head><body class="bg-surface font-body text-on-surface antialiased"><aside class="fixed left-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col justify-between"><div class="flex flex-col"><div class="h-16 px-4 flex items-center justify-between bg-surface-container"><div class="flex items-center gap-3 overflow-hidden"><img alt="Acme Reporting BI Logo" class="h-8 w-auto object-contain" src="../assets/logo.png"/><div class="flex flex-col min-w-0"><span class="text-sm font-semibold tracking-tight text-on-surface truncate">Acme BI &amp; Reporting</span></div></div><span class="text-[11px] font-mono px-1.5 py-0.5 bg-secondary-container text-on-secondary-container rounded font-medium">v2.4</span></div><div class="px-3 pt-4 pb-2"><p class="text-[11px] font-medium tracking-wider text-secondary uppercase px-3 mb-2 font-label">Main Navigation</p><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary-container font-semibold"><a class="flex items-center gap-3 px-3 py-2.5 rounded text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="reports" href="#"><span class="material-symbols-outlined text-[20px]">description</span><span>Reports</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="analytics" href="#"><span class="material-symbols-outlined text-[20px]">bar_chart</span><span>Analytics</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="activity-history" href="#"><span class="material-symbols-outlined text-[20px]">history</span><span>Activity / History</span></a><a class="flex items-center gap-3 px-3 py-2.5 rounded text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" data-path="settings" href="#"><span class="material-symbols-outlined text-[20px]">settings</span><span>Settings</span></a></nav></div></div><div class="p-3 bg-surface-container"><div class="flex items-center justify-between p-2.5 rounded bg-surface"><div class="flex items-center gap-2.5 min-w-0"><img alt="Profile" class="w-8 h-8 rounded-full object-cover flex-shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGH2DkJtsxf6HcNpgnzZgnA5blQMHqQKc4baeGH6P3ab_2W3JKRyxpaA0JkpHENVH8v77Ta0EdEeVv5ZOxqkjcUbmPuFQZoTuaRH3zSyWwL8_iSkRl_vRw8jeKpAhZDhnubefrtXcWTq3hmixMT9BsMvN67XZ81x6Vqnn64q1wCgkJcFiLIY5b9-lGD5_HN9vmG05tlFJWbVp-W-pdfmS5B36ChlxP9Csl3YhcbhA"/><div class="flex flex-col min-w-0"><span class="text-xs font-semibold text-on-surface truncate">Sarah Jenkins</span><span class="text-[11px] text-secondary truncate">Administrator</span></div></div><a class="p-1.5 rounded text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-colors flex items-center justify-center" data-path="login" href="#" title="Sign out"><span class="material-symbols-outlined text-[18px]">logout</span></a></div></div></aside><div class="pl-64"><header class="fixed top-0 left-64 right-0 h-16 bg-surface/90 backdrop-blur-md shadow-[0_1px_8px_rgba(0,0,0,0.04)] z-40 px-6 flex items-center justify-between"><div class="flex items-center gap-6"><div class="flex items-center gap-2 text-xs font-medium text-secondary"><span class="text-on-surface-variant">Acme BI</span><span class="material-symbols-outlined text-[14px]">chevron_right</span><span class="text-on-surface font-semibold">Overview</span></div><div class="relative flex items-center w-72"><span class="material-symbols-outlined absolute left-3 text-[18px] text-secondary pointer-events-none">search</span><input class="w-full pl-9 pr-12 py-1.5 text-xs bg-surface-container-low text-on-surface placeholder:text-secondary rounded focus:outline-none focus:ring-1 focus:ring-primary" placeholder="Search reports, metrics..." type="text"/><div class="absolute right-2 flex items-center gap-0.5 px-1.5 py-0.5 bg-surface rounded text-[10px] text-secondary font-mono shadow-sm"><span>⌘K</span></div></div></div><div class="flex items-center gap-5"><div class="hidden lg:flex items-center gap-1.5 text-xs text-secondary"><span class="material-symbols-outlined text-[16px]">calendar_today</span><span>Wednesday, Oct 24, 2024</span></div><button aria-label="Notifications" class="relative p-2 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error ring-2 ring-surface"></span></button><div class="flex items-center gap-2 pl-2 cursor-pointer"><img alt="Profile" class="w-8 h-8 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGH2DkJtsxf6HcNpgnzZgnA5blQMHqQKc4baeGH6P3ab_2W3JKRyxpaA0JkpHENVH8v77Ta0EdEeVv5ZOxqkjcUbmPuFQZoTuaRH3zSyWwL8_iSkRl_vRw8jeKpAhZDhnubefrtXcWTq3hmixMT9BsMvN67XZ81x6Vqnn64q1wCgkJcFiLIY5b9-lGD5_HN9vmG05tlFJWbVp-W-pdfmS5B36ChlxP9Csl3YhcbhA"/><span class="material-symbols-outlined text-[18px] text-secondary">arrow_drop_down</span></div></div></header><main class="w-full pt-16 px-8 py-6 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Analytics Hub Content Frame -->
+<!-- Active Route Sync Script (Guarantees shell sidebar displays active 'Analytics' tab) -->
+<script>
+    (function() {
+      const links = document.querySelectorAll('aside nav a');
+      links.forEach(el => {
+        if (el.getAttribute('data-path') === 'analytics') {
+          el.className = 'flex items-center gap-3 px-3 py-2.5 rounded text-sm bg-primary-container text-on-primary-container font-semibold transition-colors';
+        } else {
+          el.className = 'flex items-center gap-3 px-3 py-2.5 rounded text-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors';
+        }
+      });
+    })();
+  </script>
+<!-- 1. Header & Global Analytics Controls -->
+<header class="flex flex-col gap-5 pb-6 border-b border-surface-container-high">
+<div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="text-[11px] font-mono tracking-wider uppercase text-secondary font-semibold">Telemetrics &amp; Ingestion</span>
+<span class="w-1 h-1 rounded-full bg-secondary"></span>
+<span class="text-[11px] font-mono text-tertiary font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary animate-pulse"></span> Kafka Cluster Live
+          </span>
+</div>
+<h1 class="text-2xl lg:text-3xl font-light tracking-tight text-on-surface">Interactive Analytics</h1>
+<p class="text-xs lg:text-sm text-secondary mt-1 max-w-3xl font-normal">
+          Deep-dive reporting metrics, velocity trends, status distributions, and category telemetry across enterprise data pipelines.
+        </p>
+</div>
+<!-- Quick Actions -->
+<div class="flex flex-wrap items-center gap-2.5 self-start lg:self-auto">
+<div class="text-right hidden sm:block mr-2">
+<span class="text-[11px] text-secondary flex items-center gap-1">
+<span class="material-symbols-outlined text-[13px]">history</span> Last updated 4 mins ago
+          </span>
+</div>
+<button class="h-9 px-3 bg-surface-container text-on-surface hover:bg-surface-container-high text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer" id="refreshBtn" title="Refresh Live Feeds" type="button">
+<span class="material-symbols-outlined text-[16px] transition-transform duration-500" id="refreshIcon">refresh</span>
+<span>Refresh</span>
+</button>
+<button class="h-9 px-3 bg-surface-container text-on-surface hover:bg-surface-container-high text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">compare_arrows</span>
+<span>Compare Periods</span>
+</button>
+<button class="h-9 px-3.5 bg-primary text-on-primary hover:bg-on-primary-fixed-variant text-xs font-medium flex items-center gap-1.5 shadow-sm transition-colors cursor-pointer" type="button">
+<span class="material-symbols-outlined text-[16px]">cloud_download</span>
+<span>Export Analytics (PDF/CSV)</span>
+</button>
+</div>
+</div>
+<!-- Filter & Window Control Bar -->
+<div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+<!-- Date Range Selectors -->
+<div class="inline-flex bg-surface-container p-0.5 rounded-none" role="group">
+<button class="px-3 py-1.5 text-xs text-secondary hover:text-on-surface transition-colors" type="button">Today</button>
+<button class="px-3 py-1.5 text-xs text-secondary hover:text-on-surface transition-colors" type="button">Last 7 Days</button>
+<button class="px-3 py-1.5 text-xs bg-surface text-on-surface font-semibold shadow-sm transition-all" type="button">Last 30 Days</button>
+<button class="px-3 py-1.5 text-xs text-secondary hover:text-on-surface transition-colors" type="button">Last 90 Days</button>
+<button class="px-3 py-1.5 text-xs text-secondary hover:text-on-surface transition-colors" type="button">This Year</button>
+<button class="px-3 py-1.5 text-xs text-secondary hover:text-on-surface flex items-center gap-1 transition-colors" type="button">
+<span>Custom</span>
+<span class="material-symbols-outlined text-[14px]">tune</span>
+</button>
+</div>
+<!-- Live Environment / Node Tag -->
+<div class="flex items-center gap-3 text-xs text-secondary">
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span> Pipeline: <span class="font-mono text-on-surface font-semibold">US-EAST-PRIMARY-K8S</span>
+</span>
+<span class="text-surface-container-highest">|</span>
+<span class="font-mono text-[11px] text-on-surface-variant">Sync: MongoDB Replica Set (3/3 Nodes)</span>
+</div>
+</div>
+</header>
+<!-- 2. High-Impact Analytics KPI Summary Row -->
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mt-6">
+<!-- Card 1: Total Report Runs -->
+<div class="bg-surface-container p-4 flex flex-col justify-between hover:bg-surface-container-high/60 transition-colors">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-[11px] font-medium tracking-wider uppercase text-secondary">Total Report Runs &amp; Ingestion</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-3xl font-light tracking-tight text-on-surface">3,842</span>
+<span class="text-xs font-medium text-tertiary flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+24.6%
+            </span>
+</div>
+</div>
+<div class="w-8 h-8 rounded bg-surface flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">query_stats</span>
+</div>
+</div>
+<!-- Mini Sparkline inline SVG -->
+<div class="mt-4 pt-3 border-t border-secondary-container flex items-end justify-between">
+<div class="text-[11px] text-secondary font-mono">
+<span class="text-on-surface font-semibold">98.4%</span> within SLA threshold
+        </div>
+<svg class="w-20 h-6 text-primary overflow-visible" fill="none" viewbox="0 0 80 24">
+<path d="M0,18 Q12,16 22,9 T44,12 T64,4 T80,2" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"></path>
+<path d="M0,18 Q12,16 22,9 T44,12 T64,4 T80,2 L80,24 L0,24 Z" fill="currentColor" fill-opacity="0.12"></path>
+</svg>
+</div>
+</div>
+<!-- Card 2: Average Generation Latency -->
+<div class="bg-surface-container p-4 flex flex-col justify-between hover:bg-surface-container-high/60 transition-colors">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-[11px] font-medium tracking-wider uppercase text-secondary">Avg Generation &amp; Latency</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-3xl font-light tracking-tight text-on-surface">412ms</span>
+<span class="text-xs font-medium text-tertiary flex items-center">
+<span class="material-symbols-outlined text-[14px]">trending_down</span>-18.3%
+            </span>
+</div>
+</div>
+<div class="w-8 h-8 rounded bg-surface flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">speed</span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-secondary-container flex items-center justify-between">
+<span class="inline-flex items-center gap-1.5 px-2 py-0.5 bg-tertiary-container text-on-tertiary-container font-medium text-[11px] rounded-none">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Optimal Performance
+        </span>
+<span class="text-[11px] text-secondary font-mono">P95: 780ms</span>
+</div>
+</div>
+<!-- Card 3: Completion & Success Rate -->
+<div class="bg-surface-container p-4 flex flex-col justify-between hover:bg-surface-container-high/60 transition-colors">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-[11px] font-medium tracking-wider uppercase text-secondary">Completion &amp; Success Rate</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-3xl font-light tracking-tight text-on-surface">97.8%</span>
+<span class="text-xs font-medium text-tertiary flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+1.2%
+            </span>
+</div>
+</div>
+<div class="w-8 h-8 rounded bg-surface flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">check_circle</span>
+</div>
+</div>
+<!-- Stacked Mini Progress bar -->
+<div class="mt-4 pt-3 border-t border-secondary-container">
+<div class="w-full h-1.5 bg-secondary-container flex overflow-hidden">
+<div class="bg-tertiary h-full" style="width: 97.8%"></div>
+<div class="bg-error h-full" style="width: 2.2%"></div>
+</div>
+<div class="flex justify-between text-[11px] text-secondary mt-1 font-mono">
+<span>Success (3,757)</span>
+<span class="text-error font-medium">Failed/Retry 2.2%</span>
+</div>
+</div>
+</div>
+<!-- Card 4: Pipeline Throughput -->
+<div class="bg-surface-container p-4 flex flex-col justify-between hover:bg-surface-container-high/60 transition-colors">
+<div class="flex items-start justify-between">
+<div>
+<span class="text-[11px] font-medium tracking-wider uppercase text-secondary">Data Pipeline Throughput</span>
+<div class="flex items-baseline gap-2 mt-1">
+<span class="text-3xl font-light tracking-tight text-on-surface">18.4 <span class="text-base text-secondary font-normal">GB/day</span></span>
+<span class="text-xs font-medium text-tertiary flex items-center">
+<span class="material-symbols-outlined text-[14px]">arrow_upward</span>+31.0%
+            </span>
+</div>
+</div>
+<div class="w-8 h-8 rounded bg-surface flex items-center justify-center text-primary shadow-sm">
+<span class="material-symbols-outlined text-[18px]">storage</span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-secondary-container flex items-center justify-between text-[11px]">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span>Buffer: 92MB spool</span>
+</div>
+<span class="font-mono text-on-surface font-semibold">1,420 evt/s</span>
+</div>
+</div>
+</section>
+<!-- 3. Primary Analytics Visualizations Grid (60% / 40%) -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+<!-- Left Panel: Velocity & Trends Over Time (7 cols ~ 58-60%) -->
+<div class="lg:col-span-7 bg-surface-container p-5 flex flex-col justify-between">
+<div>
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-secondary-container">
+<div>
+<h2 class="text-base font-semibold text-on-surface tracking-tight">Reports Generation Velocity &amp; Trend Over Time</h2>
+<p class="text-xs text-secondary mt-0.5">Dual-series execution load comparing automated triggers against ad-hoc user runs</p>
+</div>
+<!-- Toggles -->
+<div class="flex items-center gap-2">
+<div class="inline-flex bg-surface text-[11px] p-0.5">
+<button class="px-2 py-1 bg-surface-container-high font-semibold text-on-surface">Daily</button>
+<button class="px-2 py-1 text-secondary hover:text-on-surface">Weekly</button>
+<button class="px-2 py-1 text-secondary hover:text-on-surface">Monthly</button>
+</div>
+<select class="text-xs bg-surface text-on-surface px-2 py-1 border-none focus:ring-1 focus:ring-primary outline-none">
+<option>Report Volume (Count)</option>
+<option>Data Volume (Megabytes)</option>
+<option>Average Query Execution Time</option>
+</select>
+</div>
+</div>
+<!-- Series Legend Badges -->
+<div class="flex items-center gap-6 mt-4 text-xs font-medium">
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-none bg-primary inline-block"></span>
+<span class="text-on-surface">Automated Scheduled Runs (72.4%)</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="w-3 h-3 rounded-none bg-on-primary-fixed-variant inline-block"></span>
+<span class="text-on-surface">Ad-hoc User Exports (27.6%)</span>
+</div>
+<div class="ml-auto text-[11px] text-secondary font-mono">Total Volume: 3,842</div>
+</div>
+<!-- High-Fidelity SVG Dual Area Chart -->
+<div class="relative w-full h-64 mt-4 select-none">
+<svg class="w-full h-full" preserveaspectratio="none" viewbox="0 0 600 220">
+<defs>
+<!-- Primary Series Gradient (Automated) -->
+<lineargradient id="primaryAreaGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0f62fe" stop-opacity="0.32"></stop>
+<stop offset="100%" stop-color="#0f62fe" stop-opacity="0.0"></stop>
+</lineargradient>
+<!-- Secondary Series Gradient (Ad-hoc) -->
+<lineargradient id="adhocAreaGrad" x1="0" x2="0" y1="0" y2="1">
+<stop offset="0%" stop-color="#0043ce" stop-opacity="0.25"></stop>
+<stop offset="100%" stop-color="#0043ce" stop-opacity="0.0"></stop>
+</lineargradient>
+</defs>
+<!-- Horizontal Gridlines -->
+<line stroke="#e0e0e0" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="600" y1="20" y2="20"></line>
+<line stroke="#e0e0e0" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="600" y1="70" y2="70"></line>
+<line stroke="#e0e0e0" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="600" y1="120" y2="120"></line>
+<line stroke="#e0e0e0" stroke-dasharray="3 3" stroke-width="1" x1="0" x2="600" y1="170" y2="170"></line>
+<line stroke="#8d8d8d" stroke-width="1" x1="0" x2="600" y1="210" y2="210"></line>
+<!-- Series 1: Automated Runs (Area & Stroke) -->
+<!-- Coordinates: (0,150) -> (50,140) -> (100,120) -> (150,90) -> (200,110) -> (250,70) -> (300,85) -> (350,55) -> (400,60) -> (450,40) -> (500,45) -> (550,28) -> (600,32) -->
+<path d="M0,150 C30,145 70,125 100,120 C130,115 170,95 200,110 C230,125 270,75 300,85 C330,95 370,50 400,60 C430,70 470,35 500,45 C530,55 570,30 600,32 L600,210 L0,210 Z" fill="url(#primaryAreaGrad)"></path>
+<path d="M0,150 C30,145 70,125 100,120 C130,115 170,95 200,110 C230,125 270,75 300,85 C330,95 370,50 400,60 C430,70 470,35 500,45 C530,55 570,30 600,32" fill="none" stroke="#0f62fe" stroke-width="2.5"></path>
+<!-- Series 2: Ad-Hoc Exports (Area & Stroke) -->
+<path d="M0,185 C35,180 75,175 100,165 C135,155 175,160 200,150 C235,140 275,135 300,140 C335,145 375,115 400,120 C435,125 475,100 500,95 C535,90 575,85 600,80 L600,210 L0,210 Z" fill="url(#adhocAreaGrad)"></path>
+<path d="M0,185 C35,180 75,175 100,165 C135,155 175,160 200,150 C235,140 275,135 300,140 C335,145 375,115 400,120 C435,125 475,100 500,95 C535,90 575,85 600,80" fill="none" stroke="#0043ce" stroke-dasharray="4 2" stroke-width="2"></path>
+<!-- Peak Callout Point -->
+<circle cx="550" cy="28" fill="#0f62fe" r="4.5" stroke="#ffffff" stroke-width="2"></circle>
+<circle cx="550" cy="85" fill="#0043ce" r="3.5" stroke="#ffffff" stroke-width="1.5"></circle>
+</svg>
+<!-- Interactive Tooltip Simulation on hover-ready zone -->
+<div class="absolute right-12 top-4 bg-surface p-2.5 shadow-md border-l-2 border-primary text-xs flex flex-col gap-1 pointer-events-none">
+<span class="text-[10px] font-mono text-secondary uppercase font-semibold">Oct 22 - Peak Execution</span>
+<div class="flex items-center justify-between gap-4">
+<span class="text-on-surface-variant flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-primary"></span> Automated:</span>
+<span class="font-mono font-semibold text-on-surface">184 runs</span>
+</div>
+<div class="flex items-center justify-between gap-4">
+<span class="text-on-surface-variant flex items-center gap-1.5"><span class="w-2 h-2 rounded-full bg-on-primary-fixed-variant"></span> Ad-Hoc:</span>
+<span class="font-mono font-semibold text-on-surface">62 exports</span>
+</div>
+</div>
+</div>
+<!-- Axis Labels -->
+<div class="flex justify-between text-[11px] font-mono text-secondary pt-2">
+<span>Oct 01</span>
+<span>Oct 06</span>
+<span>Oct 11</span>
+<span>Oct 16</span>
+<span>Oct 21</span>
+<span>Oct 26</span>
+<span>Today</span>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-secondary-container flex flex-wrap items-center justify-between text-xs text-secondary">
+<span>Average Daily Output: <strong class="text-on-surface font-semibold font-mono">128.1 reports/day</strong></span>
+<span class="text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[15px]">verified</span> Engine running at nominal resource saturation
+        </span>
+</div>
+</div>
+<!-- Right Panel: Category Distribution & Allocation (5 cols ~ 40-42%) -->
+<div class="lg:col-span-5 bg-surface-container p-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-4 border-b border-secondary-container">
+<div>
+<h2 class="text-base font-semibold text-on-surface tracking-tight">Category Distribution</h2>
+<p class="text-xs text-secondary mt-0.5">Enterprise departmental report allocation</p>
+</div>
+<button class="text-secondary hover:text-on-surface p-1" title="View detailed breakdown" type="button">
+<span class="material-symbols-outlined text-[18px]">more_vert</span>
+</button>
+</div>
+<!-- Donut Visualization with Centered Metric -->
+<div class="grid grid-cols-1 sm:grid-cols-12 gap-4 items-center mt-5">
+<!-- Donut Graphic -->
+<div class="sm:col-span-6 flex items-center justify-center relative">
+<svg class="w-44 h-44 -rotate-90 transform" viewbox="0 0 160 160">
+<!-- Background Ring -->
+<circle cx="80" cy="80" fill="none" r="58" stroke="#e0e0e0" stroke-width="18"></circle>
+<!-- Segments using stroke-dasharray (Circumference ~ 364.4) -->
+<!-- Financial 34% (123.9) -->
+<circle cx="80" cy="80" fill="none" r="58" stroke="#0f62fe" stroke-dasharray="123.9 364.4" stroke-dashoffset="0" stroke-width="18"></circle>
+<!-- Operations 26% (94.7) -->
+<circle cx="80" cy="80" fill="none" r="58" stroke="#0043ce" stroke-dasharray="94.7 364.4" stroke-dashoffset="-123.9" stroke-width="18"></circle>
+<!-- Sales 18% (65.6) -->
+<circle cx="80" cy="80" fill="none" r="58" stroke="#4589ff" stroke-dasharray="65.6 364.4" stroke-dashoffset="-218.6" stroke-width="18"></circle>
+<!-- Marketing 12% (43.7) -->
+<circle cx="80" cy="80" fill="none" r="58" stroke="#78a9ff" stroke-dasharray="43.7 364.4" stroke-dashoffset="-284.2" stroke-width="18"></circle>
+<!-- Compliance 6% (21.8) -->
+<circle cx="80" cy="80" fill="none" r="58" stroke="#198038" stroke-dasharray="21.8 364.4" stroke-dashoffset="-327.9" stroke-width="18"></circle>
+<!-- HR 4% (14.6) -->
+<circle cx="80" cy="80" fill="none" r="58" stroke="#6f6f6f" stroke-dasharray="14.6 364.4" stroke-dashoffset="-349.7" stroke-width="18"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+<span class="text-xl font-semibold text-on-surface tracking-tight">3,842</span>
+<span class="text-[10px] uppercase font-mono tracking-widest text-secondary">Executions</span>
+</div>
+</div>
+<!-- Donut Detailed Legend -->
+<div class="sm:col-span-6 flex flex-col gap-2.5">
+<div class="flex items-center justify-between text-xs pb-1 border-b border-secondary-container">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 bg-[#0f62fe] rounded-none"></span>
+<span class="text-on-surface font-medium">Financial</span>
+</div>
+<div class="flex items-center gap-2 font-mono">
+<span class="text-on-surface font-semibold">1,306</span>
+<span class="text-secondary text-[11px]">34%</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs pb-1 border-b border-secondary-container">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 bg-[#0043ce] rounded-none"></span>
+<span class="text-on-surface font-medium">Operations</span>
+</div>
+<div class="flex items-center gap-2 font-mono">
+<span class="text-on-surface font-semibold">998</span>
+<span class="text-secondary text-[11px]">26%</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs pb-1 border-b border-secondary-container">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 bg-[#4589ff] rounded-none"></span>
+<span class="text-on-surface font-medium">Sales Pipeline</span>
+</div>
+<div class="flex items-center gap-2 font-mono">
+<span class="text-on-surface font-semibold">691</span>
+<span class="text-secondary text-[11px]">18%</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs pb-1 border-b border-secondary-container">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 bg-[#78a9ff] rounded-none"></span>
+<span class="text-on-surface font-medium">Marketing</span>
+</div>
+<div class="flex items-center gap-2 font-mono">
+<span class="text-on-surface font-semibold">461</span>
+<span class="text-secondary text-[11px]">12%</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs pb-1 border-b border-secondary-container">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 bg-[#198038] rounded-none"></span>
+<span class="text-on-surface font-medium">Compliance</span>
+</div>
+<div class="flex items-center gap-2 font-mono">
+<span class="text-on-surface font-semibold">230</span>
+<span class="text-secondary text-[11px]">6%</span>
+</div>
+</div>
+<div class="flex items-center justify-between text-xs">
+<div class="flex items-center gap-2">
+<span class="w-2.5 h-2.5 bg-[#6f6f6f] rounded-none"></span>
+<span class="text-on-surface font-medium">Human Res.</span>
+</div>
+<div class="flex items-center gap-2 font-mono">
+<span class="text-on-surface font-semibold">156</span>
+<span class="text-secondary text-[11px]">4%</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-secondary-container flex items-center justify-between text-xs text-secondary">
+<span>Fastest Growing: <span class="font-medium text-on-surface">Financial (+38.2% MoM)</span></span>
+<span class="font-mono text-[11px]">6 Segments Active</span>
+</div>
+</div>
+</section>
+<!-- 4. Secondary Analytics Row (Two 50/50 Columns) -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-6">
+<!-- Panel A: Report Status Distribution & Failure Analysis -->
+<div class="bg-surface-container p-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-secondary-container">
+<div>
+<h2 class="text-base font-semibold text-on-surface tracking-tight">Status Distribution &amp; Execution States</h2>
+<p class="text-xs text-secondary mt-0.5">Real-time breakdown of job states across batch and ad-hoc queries</p>
+</div>
+<span class="text-[11px] font-mono px-2 py-0.5 bg-surface text-secondary">Cycle: 30D</span>
+</div>
+<!-- Stacked Horizontal Multi-segment Bar -->
+<div class="mt-5">
+<div class="w-full h-4 bg-surface-container-high flex overflow-hidden">
+<div class="bg-tertiary h-full" style="width: 88.8%" title="Completed: 88.8%"></div>
+<div class="bg-primary h-full" style="width: 6.4%" title="Processing: 6.4%"></div>
+<div class="bg-outline h-full" style="width: 3.1%" title="Pending: 3.1%"></div>
+<div class="bg-secondary-container h-full" style="width: 1.1%" title="Draft: 1.1%"></div>
+<div class="bg-error h-full" style="width: 0.6%" title="Failed: 0.6%"></div>
+</div>
+<!-- Status Stat Grid -->
+<div class="grid grid-cols-2 sm:grid-cols-5 gap-3 mt-4 text-xs">
+<div class="bg-surface p-2.5">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span class="text-[11px]">Completed</span>
+</div>
+<div class="font-mono text-sm font-semibold text-on-surface mt-1">3,410</div>
+<div class="text-[10px] text-secondary font-mono">88.8%</div>
+</div>
+<div class="bg-surface p-2.5">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+<span class="text-[11px]">Processing</span>
+</div>
+<div class="font-mono text-sm font-semibold text-on-surface mt-1">245</div>
+<div class="text-[10px] text-secondary font-mono">6.4%</div>
+</div>
+<div class="bg-surface p-2.5">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="w-2 h-2 rounded-full bg-outline"></span>
+<span class="text-[11px]">Pending</span>
+</div>
+<div class="font-mono text-sm font-semibold text-on-surface mt-1">120</div>
+<div class="text-[10px] text-secondary font-mono">3.1%</div>
+</div>
+<div class="bg-surface p-2.5">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="w-2 h-2 rounded-full bg-secondary-container"></span>
+<span class="text-[11px]">Draft</span>
+</div>
+<div class="font-mono text-sm font-semibold text-on-surface mt-1">42</div>
+<div class="text-[10px] text-secondary font-mono">1.1%</div>
+</div>
+<div class="bg-surface p-2.5">
+<div class="flex items-center gap-1.5 text-secondary">
+<span class="w-2 h-2 rounded-full bg-error"></span>
+<span class="text-[11px]">Failed</span>
+</div>
+<div class="font-mono text-sm font-semibold text-error mt-1">25</div>
+<div class="text-[10px] text-secondary font-mono">0.6%</div>
+</div>
+</div>
+</div>
+<!-- Failure RCA Drill-Down Card -->
+<div class="mt-4 p-3 bg-surface border-l-2 border-error">
+<div class="flex items-center justify-between text-xs">
+<span class="font-semibold text-on-surface flex items-center gap-1.5">
+<span class="material-symbols-outlined text-error text-[16px]">error</span>
+              Root Cause Failure Attribution (25 Failed Runs)
+            </span>
+<a class="text-primary hover:underline text-[11px] font-medium" href="#">Investigate Log Traces →</a>
+</div>
+<div class="flex flex-wrap gap-4 mt-2 text-xs font-mono text-secondary">
+<span class="px-2 py-0.5 bg-surface-container rounded-none text-on-surface-variant">Schema mismatch (14)</span>
+<span class="px-2 py-0.5 bg-surface-container rounded-none text-on-surface-variant">Gateway Timeout (8)</span>
+<span class="px-2 py-0.5 bg-surface-container rounded-none text-on-surface-variant">Auth Key Expired (3)</span>
+</div>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-secondary-container flex items-center justify-between text-xs text-secondary">
+<span>Engine Resilience: <strong class="text-tertiary">99.4% Job Completion</strong></span>
+<span>Auto-retry attempts capped at 3</span>
+</div>
+</div>
+<!-- Panel B: Monthly Year-over-Year Cohort & Volume Comparison -->
+<div class="bg-surface-container p-5 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-3 border-b border-secondary-container">
+<div>
+<h2 class="text-base font-semibold text-on-surface tracking-tight">Year-over-Year Ingestion Volume (YoY)</h2>
+<p class="text-xs text-secondary mt-0.5">Jan - Oct 2024 active runs compared against 2023 baseline</p>
+</div>
+<div class="flex items-center gap-3 text-xs">
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-primary"></span> 2024</span>
+<span class="flex items-center gap-1"><span class="w-2.5 h-2.5 bg-secondary-container"></span> 2023</span>
+</div>
+</div>
+<!-- Custom SVG Bar Chart -->
+<div class="mt-4 w-full h-56">
+<svg class="w-full h-full" viewbox="0 0 500 180">
+<!-- Gridlines -->
+<line stroke="#e0e0e0" stroke-dasharray="2 2" stroke-width="1" x1="30" x2="490" y1="20" y2="20"></line>
+<line stroke="#e0e0e0" stroke-dasharray="2 2" stroke-width="1" x1="30" x2="490" y1="70" y2="70"></line>
+<line stroke="#e0e0e0" stroke-dasharray="2 2" stroke-width="1" x1="30" x2="490" y1="120" y2="120"></line>
+<line stroke="#8d8d8d" stroke-width="1" x1="30" x2="490" y1="155" y2="155"></line>
+<!-- Y-Axis Values -->
+<text fill="#6f6f6f" font-family="IBM Plex Sans" font-size="9" x="5" y="24">4.5k</text>
+<text fill="#6f6f6f" font-family="IBM Plex Sans" font-size="9" x="5" y="74">3.0k</text>
+<text fill="#6f6f6f" font-family="IBM Plex Sans" font-size="9" x="5" y="124">1.5k</text>
+<!-- Monthly Bar Groups (Jan to Oct: 10 items) -->
+<!-- Month 1: Jan -->
+<rect fill="#e0e0e0" height="50" width="14" x="42" y="105"></rect>
+<rect fill="#0f62fe" height="65" width="14" x="58" y="90"></rect>
+<text fill="#6f6f6f" font-family="IBM Plex Sans" font-size="9" text-anchor="middle" x="57" y="170">Jan</text>
+<!-- Month 2: Feb -->
+<rect fill="#e0e0e0" height="55" width="14" x="87" y="100"></rect>
+<rect fill="#0f62fe" height="73" width="14" x="103" y="82"></rect>
+<text fill="#6f6f6f" font-family="IBM Plex Sans" font-size="9" text-anchor="middle" x="102" y="170">Feb</text>
+<!-- Month 3: Mar -->
+<rect fill="#e0e0e0" height="63" width="14" x="132" y="92"></rect>
+<rect fill="#0f62fe" height="81" width="14" x="148" y="74"></rect>
+<text fill="#6f6f6f" font-family="IBM Plex Sans" font-size="9" text-anchor="middle" x="147" y="170">Mar</text>
+<!-- Month 4: Apr -->
+<rect fill="#e0e0e0" height="70" width="14" x="177" y="85"></rect>
+<rect fill="#0f62fe" height="89" width="14" x="193" y="66"></rect>
+<text fill="#6f6f6f" font-family="IBM Plex Sans" font-size="9" text-anchor="middle" x="192" y="170">Apr</text>
+<!-- Month 5: May -->
+<rect fill="#e0e0e0" height="75" width="14" x="222" y="80"></rect>
+<rect fill="#0f62fe" height="95" width="14" x="238" y="60"></rect>
+<text fill="#6f6f6f" font-family="IBM Plex Sans" font-size="9" text-anchor="middle" x="237" y="170">May</text>
+<!-- Month 6: Jun -->
+<rect fill="#e0e0e0" height="80" width="14" x="267" y="75"></rect>
+<rect fill="#0f62fe" height="103" width="14" x="283" y="52"></rect>
+<text fill="#6f6f6f" font-family="IBM Plex Sans" font-size="9" text-anchor="middle" x="282" y="170">Jun</text>
+<!-- Month 7: Jul -->
+<rect fill="#e0e0e0" height="83" width="14" x="312" y="72"></rect>
+<rect fill="#0f62fe" height="111" width="14" x="328" y="44"></rect>
+<text fill="#6f6f6f" font-family="IBM Plex Sans" font-size="9" text-anchor="middle" x="327" y="170">Jul</text>
+<!-- Month 8: Aug -->
+<rect fill="#e0e0e0" height="87" width="14" x="357" y="68"></rect>
+<rect fill="#0f62fe" height="117" width="14" x="373" y="38"></rect>
+<text fill="#6f6f6f" font-family="IBM Plex Sans" font-size="9" text-anchor="middle" x="372" y="170">Aug</text>
+<!-- Month 9: Sep (Peak Load) -->
+<rect fill="#e0e0e0" height="93" width="14" x="402" y="62"></rect>
+<rect fill="#0043ce" height="129" width="14" x="418" y="26"></rect>
+<text fill="#6f6f6f" font-family="IBM Plex Sans" font-size="9" text-anchor="middle" x="417" y="170">Sep</text>
+<!-- Month 10: Oct (Current) -->
+<rect fill="#e0e0e0" height="90" width="14" x="447" y="65"></rect>
+<rect fill="#0f62fe" height="123" width="14" x="463" y="32"></rect>
+<text fill="#0f62fe" font-family="IBM Plex Sans" font-size="9" font-weight="600" text-anchor="middle" x="462" y="170">Oct</text>
+</svg>
+</div>
+</div>
+<div class="mt-4 pt-3 border-t border-secondary-container flex items-center justify-between text-xs text-secondary">
+<span>Q3 Peak Ingestion Load: <strong class="text-on-surface font-semibold font-mono">11,480 runs</strong> (+29.4% YoY)</span>
+<span class="text-[11px] font-mono text-tertiary">Consistent Upsurge</span>
+</div>
+</div>
+</section>
+<!-- 5. Data Table: Top Frequently Generated & Exported Reports -->
+<section class="mt-8 bg-surface border border-surface-container-high shadow-sm">
+<!-- Header with Search & Filter Controls -->
+<div class="p-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4 border-b border-surface-container-high bg-surface-container-low">
+<div>
+<div class="flex items-center gap-2">
+<h2 class="text-base font-semibold text-on-surface tracking-tight">Top Frequently Generated &amp; Exported Reports</h2>
+<span class="text-xs px-2 py-0.5 bg-primary-container text-on-primary-container font-medium">Ranked #1-#5</span>
+</div>
+<p class="text-xs text-secondary mt-0.5">Highest execution throughput and export telemetry during the current period</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative w-64">
+<span class="material-symbols-outlined absolute left-2.5 top-2 text-[16px] text-secondary">search</span>
+<input class="w-full bg-surface pl-8 pr-3 py-1.5 text-xs text-on-surface border border-secondary-container focus:outline-none focus:border-primary" placeholder="Filter reports by name or ID..." type="text"/>
+</div>
+<select class="bg-surface text-xs text-on-surface px-3 py-1.5 border border-secondary-container focus:outline-none focus:border-primary cursor-pointer">
+<option>All Categories</option>
+<option>Financial</option>
+<option>Operations</option>
+<option>Sales Pipeline</option>
+<option>Compliance</option>
+</select>
+</div>
+</div>
+<!-- Carbon Data Table -->
+<div class="overflow-x-auto">
+<table class="w-full text-left text-xs border-collapse">
+<thead class="bg-surface-container-high text-on-surface font-semibold uppercase tracking-wider text-[11px]">
+<tr>
+<th class="py-3 px-4 w-12 text-center">Rank</th>
+<th class="py-3 px-4">Report Name &amp; Identifier</th>
+<th class="py-3 px-4">Category</th>
+<th class="py-3 px-4 text-right">Total Executions</th>
+<th class="py-3 px-4 text-right">Avg Render Time</th>
+<th class="py-3 px-4 text-right">Downloads / Exports</th>
+<th class="py-3 px-4">Last Run</th>
+<th class="py-3 px-4 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-high text-on-surface">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-4 font-mono font-bold text-center text-primary">#1</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface hover:text-primary cursor-pointer">Q3 Executive Financial Audit</span>
+<span class="font-mono text-[11px] text-secondary">RPT-2024-089 • v3.4 Ledger</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex px-2 py-0.5 bg-primary-container text-on-primary-container text-[11px] font-medium">Financial</span>
+</td>
+<td class="py-3.5 px-4 text-right font-mono font-semibold">1,248</td>
+<td class="py-3.5 px-4 text-right font-mono text-tertiary">312ms</td>
+<td class="py-3.5 px-4 text-right font-mono">984</td>
+<td class="py-3.5 px-4 text-secondary font-mono text-[11px]">Oct 24, 14:28:10</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="text-primary hover:text-on-primary-fixed-variant font-medium inline-flex items-center gap-1 cursor-pointer" type="button">
+<span>View</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+<span class="text-surface-container-highest">|</span>
+<button class="text-secondary hover:text-on-surface inline-flex items-center gap-1 cursor-pointer" type="button">
+<span>Export</span>
+<span class="material-symbols-outlined text-[14px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-4 font-mono font-bold text-center text-on-surface">#2</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface hover:text-primary cursor-pointer">Global Supply Chain Node Latency</span>
+<span class="font-mono text-[11px] text-secondary">RPT-2024-114 • Multi-region Warehouse</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex px-2 py-0.5 bg-secondary-container text-on-secondary-container text-[11px] font-medium">Operations</span>
+</td>
+<td class="py-3.5 px-4 text-right font-mono font-semibold">892</td>
+<td class="py-3.5 px-4 text-right font-mono text-tertiary">428ms</td>
+<td class="py-3.5 px-4 text-right font-mono">612</td>
+<td class="py-3.5 px-4 text-secondary font-mono text-[11px]">Oct 24, 13:50:02</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="text-primary hover:text-on-primary-fixed-variant font-medium inline-flex items-center gap-1 cursor-pointer" type="button">
+<span>View</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+<span class="text-surface-container-highest">|</span>
+<button class="text-secondary hover:text-on-surface inline-flex items-center gap-1 cursor-pointer" type="button">
+<span>Export</span>
+<span class="material-symbols-outlined text-[14px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-4 font-mono font-bold text-center text-on-surface">#3</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface hover:text-primary cursor-pointer">Quarterly Enterprise SaaS ARR &amp; Pipeline</span>
+<span class="font-mono text-[11px] text-secondary">RPT-2024-052 • Salesforce Sync</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex px-2 py-0.5 bg-primary-fixed text-on-primary-fixed text-[11px] font-medium">Sales Pipeline</span>
+</td>
+<td class="py-3.5 px-4 text-right font-mono font-semibold">645</td>
+<td class="py-3.5 px-4 text-right font-mono text-on-surface-variant">520ms</td>
+<td class="py-3.5 px-4 text-right font-mono">488</td>
+<td class="py-3.5 px-4 text-secondary font-mono text-[11px]">Oct 24, 11:15:44</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="text-primary hover:text-on-primary-fixed-variant font-medium inline-flex items-center gap-1 cursor-pointer" type="button">
+<span>View</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+<span class="text-surface-container-highest">|</span>
+<button class="text-secondary hover:text-on-surface inline-flex items-center gap-1 cursor-pointer" type="button">
+<span>Export</span>
+<span class="material-symbols-outlined text-[14px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="bg-surface-container-low hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-4 font-mono font-bold text-center text-on-surface">#4</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface hover:text-primary cursor-pointer">GDPR &amp; SOC2 Type II Audit Compliance Registry</span>
+<span class="font-mono text-[11px] text-secondary">RPT-2024-007 • Cryptographic Hash Check</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex px-2 py-0.5 bg-tertiary-container text-on-tertiary-container text-[11px] font-medium">Compliance</span>
+</td>
+<td class="py-3.5 px-4 text-right font-mono font-semibold">419</td>
+<td class="py-3.5 px-4 text-right font-mono text-tertiary">290ms</td>
+<td class="py-3.5 px-4 text-right font-mono">390</td>
+<td class="py-3.5 px-4 text-secondary font-mono text-[11px]">Oct 24, 09:41:22</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="text-primary hover:text-on-primary-fixed-variant font-medium inline-flex items-center gap-1 cursor-pointer" type="button">
+<span>View</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+<span class="text-surface-container-highest">|</span>
+<button class="text-secondary hover:text-on-surface inline-flex items-center gap-1 cursor-pointer" type="button">
+<span>Export</span>
+<span class="material-symbols-outlined text-[14px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container transition-colors">
+<td class="py-3.5 px-4 font-mono font-bold text-center text-on-surface">#5</td>
+<td class="py-3.5 px-4">
+<div class="flex flex-col">
+<span class="font-semibold text-on-surface hover:text-primary cursor-pointer">Customer Acquisition Cost &amp; LTV Attribution</span>
+<span class="font-mono text-[11px] text-secondary">RPT-2024-201 • Multi-channel Ad Cohort</span>
+</div>
+</td>
+<td class="py-3.5 px-4">
+<span class="inline-flex px-2 py-0.5 bg-secondary-container text-on-secondary-container text-[11px] font-medium">Marketing</span>
+</td>
+<td class="py-3.5 px-4 text-right font-mono font-semibold">384</td>
+<td class="py-3.5 px-4 text-right font-mono text-on-surface-variant">580ms</td>
+<td class="py-3.5 px-4 text-right font-mono">310</td>
+<td class="py-3.5 px-4 text-secondary font-mono text-[11px]">Oct 24, 08:12:00</td>
+<td class="py-3.5 px-4 text-right">
+<div class="inline-flex items-center gap-2">
+<button class="text-primary hover:text-on-primary-fixed-variant font-medium inline-flex items-center gap-1 cursor-pointer" type="button">
+<span>View</span>
+<span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</button>
+<span class="text-surface-container-highest">|</span>
+<button class="text-secondary hover:text-on-surface inline-flex items-center gap-1 cursor-pointer" type="button">
+<span>Export</span>
+<span class="material-symbols-outlined text-[14px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Telemetry Summary -->
+<div class="p-3 bg-surface-container flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-secondary border-t border-surface-container-high">
+<div class="flex items-center gap-2">
+<span>Showing 5 of 38 Active Reports</span>
+<span class="text-surface-container-highest">•</span>
+<span class="font-mono text-[11px]">Top 5 account for 81.3% of total data pipeline queries</span>
+</div>
+<div class="inline-flex items-center gap-2">
+<button class="px-2.5 py-1 bg-surface text-on-surface border border-secondary-container hover:bg-surface-container-high transition-colors font-medium">Previous</button>
+<span class="font-mono text-[11px]">Page 1 / 8</span>
+<button class="px-2.5 py-1 bg-surface text-on-surface border border-secondary-container hover:bg-surface-container-high transition-colors font-medium">Next</button>
+</div>
+</div>
+</section>
+<!-- Interactive Script for Micro-interactions -->
+<script>
+    document.getElementById('refreshBtn')?.addEventListener('click', function() {
+      const icon = document.getElementById('refreshIcon');
+      if (icon) {
+        icon.classList.add('rotate-180');
+        setTimeout(() => {
+          icon.classList.remove('rotate-180');
+        }, 500);
+      }
+    });
+  </script>
+</div></main></div></body></html>

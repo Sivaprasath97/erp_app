@@ -1,0 +1,26 @@
+[
+  {
+    "reportId": "REP-2024-001",
+    "reportName": "Q3 Enterprise Revenue & Churn Analysis",
+    "category": "Financial",
+    "reportingPeriod": "Quarterly",
+    "status": "Completed",
+    "description": "Consolidated financial performance across all regional enterprise tiers."
+  },
+  {
+    "reportId": "REP-2024-002",
+    "reportName": "Multi-Region Cloud Infrastructure Telemetry",
+    "category": "Operations",
+    "reportingPeriod": "Monthly",
+    "status": "Completed",
+    "description": "Server health, API latency percentiles, and cluster resource consumption."
+  },
+  {
+    "reportId": "REP-2024-003",
+    "reportName": "SOC2 Compliance & Access Governance Audit",
+    "category": "Compliance",
+    "reportingPeriod": "Annual",
+    "status": "Pending",
+    "description": "User access reviews, privilege escalations, and MFA compliance verification."
+  }
+]
